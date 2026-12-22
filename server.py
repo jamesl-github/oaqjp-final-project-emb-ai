@@ -5,13 +5,9 @@ app = Flask("Emotion Detector")
 
 @app.route("/emotionDetector")
 def sent_detector():
-    # Retrieve the text to analyze from the request arguments
     text_to_analyze = request.args.get('textToAnalyze')
-
-    # Pass the text to the emotion_detector function and store the response
     response = emotion_detector(text_to_analyze)
 
-    # Extract the emotions and dominant emotion from the response
     anger = response['anger']
     disgust = response['disgust']
     fear = response['fear']
@@ -19,7 +15,10 @@ def sent_detector():
     sadness = response['sadness']
     dominant_emotion = response['dominant_emotion']
 
-    # Return a formatted string matching the customer's exact specification
+    # Handle blank input error
+    if dominant_emotion is None:
+        return "Invalid text! Please try again!."
+
     return (
         f"For the given statement, the system response is "
         f"'anger': {anger}, 'disgust': {disgust}, 'fear': {fear}, "
